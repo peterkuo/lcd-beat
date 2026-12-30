@@ -4,103 +4,364 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="lcd-beat — a simple offline counter for phones, tablets and desktops.">
+  <meta name="theme-color" content="#d9dfc9">
+  <meta name="description" content="LCD Beat — a minimalist Game & Watch style discrete-segment LCD rhythm catcher with two-button controls and Game A / Game B modes.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="lcd-beat">
-  <meta property="og:description" content="lcd-beat — a simple offline counter for phones, tablets and desktops.">
-  <title>lcd-beat</title>
+  <meta property="og:title" content="LCD Beat">
+  <meta property="og:description" content="Pure two-button LCD segment catching with crisp piezo beeps, ghost LCD segments, and escalating tempo. Offline-ready.">
+  <title>LCD Beat</title>
   <meta name="robots" content="noindex">
   <style>
-:root { --bg:#f5f3ec; --surface:#fffef9; --ink:#2c382f; --accent:#345747; --line:#e5e5dc; --radius:12px; --tap-min:44px; font: 100%/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink) }
-* { box-sizing:border-box }
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #232a25;
+  --soft: #5c665f;
+  --accent: #2f5a47;
+  --accent-ink: #f8f7f2;
+  --line: #dfddd3;
+  --btn: #e8e6dc;
+  --lcd-frame: #1c2023;
+  --radius: 12px;
+  --top-gap: 40px;
+  font: 100%/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body[data-theme="lcd"] {
+  --bg: #d9dfc9;
+  --surface: #e6ebd7;
+  --ink: #1e271b;
+  --soft: #43503d;
+  --accent: #222e1f;
+  --accent-ink: #d9dfc9;
+  --line: #b4bfa0;
+  --btn: #c8d1b5;
+  --lcd-frame: #9aa880;
+}
+
+* { box-sizing: border-box; }
 [hidden] { display: none !important; }
-/* Keep the backdrop full-bleed and the header below the upper blur. */
-:root { --top-gap: 40px }
-@supports (height: 1svh) {
-  :root { --top-gap: clamp(40px,6svh,72px) }
-}
-@media (max-width: 600px) {
-  :root { --top-gap: 12px }
-}
-@media (max-height: 500px) {
-  :root { --top-gap: 28px }
-}
-body { margin:0; padding:calc(env(safe-area-inset-top,0px) + var(--top-gap)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left)); min-height:100vh; min-height:100dvh; display:grid; justify-items:center }
-main { width:min(100%,44rem); min-width:0; display:grid; grid-template-rows:auto 1fr auto auto; gap:clamp(10px,2vh,24px) }
-header,form,section { display:flex; gap:10px; align-items:center; justify-content:space-between }
-strong { overflow-wrap:anywhere }
-header small { margin-inline-end:auto; user-select:text; -webkit-user-select:text; pointer-events:auto; white-space:nowrap }
-button,select,#offline { min-width:44px; min-height:46px; font:inherit; border:0; border-radius:12px; background:#e5e5dc; color:inherit; padding:8px; cursor:pointer; touch-action:manipulation }
-select { max-width:35%; font-size:1rem }
-#language { min-width:min(7.4rem,100%); max-width:100%; white-space:nowrap }
-.lang-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:.75rem }
-.lang-row label { font-weight:600; flex:0 0 auto }
-.lang-row #language { flex:1 1 auto; min-width:min(7.4rem,100%); max-width:100% }
-button:active { filter:brightness(.88) }
-:focus-visible { outline:3px solid #246454; outline-offset:2px }
-output { place-self:center; font:500 clamp(2rem,14vmin,7rem)/1.2 system-ui; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; max-width:100% }
-section button { flex:1; font-size:2.5rem; min-height:clamp(64px,17vh,160px) }
-#add { background:#345747; color:white }
-dialog { color:inherit; width:min(92vw,28rem); max-height:86dvh; overflow:auto; border:0; border-radius:18px; background:#fffef9; padding:20px }
-dialog::backdrop { background:#262d294d }
-h2 { margin:0 }
-h3 { margin-bottom:.25rem }
-p { margin-top:.25rem }
-#share { display:block; width:100%; margin-top:.75rem; background:var(--line,#e5e5dc); overflow-wrap:anywhere }
-#offline { display:block; margin-top:1rem; text-align:center }
-footer { border-top:1px solid #d3d3c9; margin-top:1.5rem; padding-top:1rem; font-size:.92rem }
-.footer-links { display:flex; flex-direction:column; align-items:flex-start; gap:.25rem }
-.footer-links a { min-height:44px; display:inline-flex; align-items:center }
-footer a,summary { color:#345747; cursor:pointer }
-pre { white-space:pre-wrap; overflow-wrap:anywhere }
+@supports (height: 1svh) { :root { --top-gap: clamp(20px, 3svh, 40px); } }
+@media (max-width: 600px) { :root { --top-gap: 8px; } }
+@media (max-height: 500px) { :root { --top-gap: 6px; } }
 
-#update[hidden] { display: none }
-#update { max-width:100%; padding:8px 12px; border-radius:10px; background:#e5e5dc; overflow-wrap:anywhere }
-#update:disabled { opacity:.6 }
-#updateStatus:not(:empty) { display:block; margin-block:6px; font-size:.94rem }
-#offline { overflow-wrap:anywhere }
+html, body { margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--ink); }
+body {
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap))
+           max(14px, env(safe-area-inset-right, 0px))
+           max(12px, env(safe-area-inset-bottom, 0px))
+           max(14px, env(safe-area-inset-left, 0px));
+  display: flex;
+  justify-content: center;
+}
 
-/* Keep the release chooser inside Help. Allow long labels and large text. */
-#versions { margin-block:1rem; border-block:1px solid var(--line,#d3d3c9); overflow-wrap:anywhere }
-#versions summary { display:list-item; margin:0; padding-block:12px; min-height:46px; font-weight:600; cursor:pointer }
-#versions[open] { padding-bottom:10px }
-#versions p { margin:6px 0 12px; font-size:.94rem; line-height:1.5 }
-.current-version { font-weight:600 }
-#pastVersions { list-style:none; padding:0; margin:0 }
-#pastVersions li { display:flex; align-items:center; gap:6px; padding:8px 0; border-top:1px solid var(--line,#d3d3c9); flex-wrap:wrap }
-#pastVersions div { flex:1 0 6rem; font-weight:600; font-variant-numeric:tabular-nums }
-#pastVersions time { display:block; font-weight:400; font-size:.85rem; color:var(--soft,inherit) }
-#pastVersions a,#allVersions { display:flex; align-items:center; justify-content:center; font:inherit; color:inherit; background:var(--line,#e5e5dc); text-decoration:none; padding:8px 12px; border-radius:12px; min-width:48px; min-height:44px; text-align:center; touch-action:manipulation }
-#pastVersions span { display:flex; flex-wrap:wrap; gap:6px; flex:2 0 max-content; max-width:100% }
-#pastVersions a { flex:1 0 auto; min-width:4rem; max-width:100%; overflow-wrap:break-word }
-#allVersions { width:100%; margin-top:4px; cursor:pointer }
-#versions [hidden] { display:none }
-#versions :focus-visible { outline:2px solid currentColor; outline-offset:-2px }
-#pastVersions a:active { opacity:.72 }
-#toast { display:none; position:fixed; inset:max(14px,env(safe-area-inset-top,0px)) auto auto 50%; transform:translateX(-50%); margin:0; padding:10px 16px; border:0; border-radius:999px; background:var(--ink); color:var(--surface); font-size:.94rem; max-width:min(92vw,24rem); text-align:center; box-shadow:0 6px 20px #0003; pointer-events:none; opacity:0; transition:opacity .18s ease }
-#toast:popover-open, #toast.show { display:block; opacity:1 }
+.app-shell { width: min(100%, 56rem); min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
+.brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; flex-wrap: wrap; }
+.brand strong { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.meta-line { font-size: 0.82rem; color: var(--soft); white-space: nowrap; user-select: text; -webkit-user-select: text; }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+button, select, #offline {
+  min-width: 44px; min-height: 44px; font: inherit; border: 0; border-radius: 10px;
+  background: var(--btn); color: inherit; padding: 8px 12px; cursor: pointer; touch-action: manipulation;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button:active:not(:disabled) { filter: brightness(0.92); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.icon-btn { width: 44px; height: 44px; padding: 0; font-weight: 700; }
+.pill-btn { height: 44px; padding: 0 12px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; }
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; align-items: start; min-width: 0; }
+.stage-col { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+
+.mobile-hud {
+  display: none; width: 100%; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 5px 10px; align-items: center; justify-content: space-between; gap: 8px;
+}
+.mh-item { display: flex; flex-direction: column; min-width: 0; }
+.mh-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); line-height: 1.1; }
+.mh-item output { font-size: 1.04rem; font-weight: 700; line-height: 1.2; }
+.mh-pause { width: 44px; height: 44px; padding: 0; flex-shrink: 0; }
+
+.stage-wrap {
+  position: relative; width: 100%; max-width: 480px; aspect-ratio: 420 / 300;
+  background: var(--lcd-frame); border-radius: 14px; overflow: hidden; border: 2px solid var(--line);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+#lcd { display: block; width: 100%; height: 100%; }
+
+.stage-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(20, 24, 26, 0.56); }
+body[data-theme="lcd"] .stage-overlay { background: rgba(154, 168, 128, 0.8); }
+
+.overlay-card {
+  width: min(100%, 280px); max-height: 100%; overflow-y: auto; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.overlay-kicker { margin: 0; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.overlay-title { margin: 0; font-size: 1.3rem; font-weight: 800; }
+.overlay-sub, .key-hint-inline { margin: 0; font-size: 0.82rem; color: var(--soft); }
+.badge-new { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+.final-score { font-size: 2.1rem; font-weight: 800; line-height: 1.05; }
+.overlay-actions { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.primary-btn { width: 100%; min-height: 44px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.secondary-btn { width: 100%; min-height: 44px; background: var(--btn); color: var(--ink); font-weight: 600; }
+
+.touch-controls { width: min(100%, 480px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.steer-btn { min-height: 58px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+
+.side-panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.seg-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; background: var(--bg); padding: 4px; border-radius: 10px; }
+.seg-btn { min-height: 44px; padding: 6px 8px; background: transparent; font-size: 0.9rem; font-weight: 700; border-radius: 8px; }
+.seg-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+
+.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.stat-cell { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.stat-label { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--soft); }
+.stat-num { font-size: 1.45rem; font-weight: 800; line-height: 1.15; }
+
+.action-card { display: flex; flex-direction: column; gap: 8px; }
+.action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.share-btn { width: 100%; min-height: 44px; background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.desk-keys { margin: 0; font-size: 0.78rem; color: var(--soft); }
+
+dialog { color: var(--ink); width: min(92vw, 28rem); max-height: 86dvh; overflow: auto; border: 0; border-radius: 16px; background: var(--surface); padding: 20px; }
+dialog::backdrop { background: rgba(25, 32, 28, 0.45); }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+h2 { margin: 0; font-size: 1.2rem; }
+h3 { margin: 1rem 0 0.25rem; font-size: 0.95rem; }
+p { margin-top: 0.25rem; }
+.lang-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 0.75rem; }
+.lang-row label { font-weight: 600; flex: 0 0 auto; }
+#language { flex: 1 1 auto; min-width: min(7.4rem, 100%); max-width: 100%; white-space: nowrap; }
+.how-to { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+.how-to ul { margin: 0.35rem 0 0; padding-inline-start: 1.2rem; font-size: 0.9rem; line-height: 1.5; }
+.how-to li { margin-bottom: 0.35rem; }
+#offline { display: block; margin-top: 1rem; text-align: center; overflow-wrap: anywhere; }
+#update[hidden] { display: none; }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--btn); overflow-wrap: anywhere; margin-top: 0.75rem; }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.92rem; }
+footer { border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: 0.85rem; font-size: 0.9rem; }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a, summary { color: var(--accent); cursor: pointer; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.92rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.84rem; color: var(--soft); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--btn); text-decoration: none; padding: 8px 12px; border-radius: 10px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+
+#toast {
+  display: none; position: fixed; inset: max(14px, env(safe-area-inset-top, 0px)) auto auto 50%;
+  transform: translateX(-50%); margin: 0; padding: 10px 16px; border: 0; border-radius: 999px;
+  background: var(--ink); color: var(--surface); font-size: 0.92rem; max-width: min(92vw, 24rem);
+  text-align: center; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); pointer-events: none; opacity: 0; transition: opacity 0.18s ease;
+}
+#toast:popover-open, #toast.show { display: block; opacity: 1; }
+
+@media (max-width: 859px) {
+  .app-shell { gap: 8px; }
+  .topbar { min-height: 44px; }
+  .brand strong { font-size: 1.05rem; }
+  .meta-line { font-size: 0.74rem; }
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .mobile-hud { display: flex; }
+  .stage-wrap { max-width: 100%; }
+  .touch-controls { width: 100%; }
+  .telemetry-card, .info-card, #pauseBtn { display: none; }
+  .side-panel { gap: 8px; }
+  .card { padding: 8px 10px; }
+  .action-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .action-row { display: contents; }
+}
+
+@media (max-height: 500px) and (min-width: 600px) {
+  body { padding-block: 4px; }
+  .app-shell { gap: 4px; }
+  .topbar { min-height: 44px; }
+  .workspace { grid-template-columns: minmax(0, 1fr) 280px; gap: 10px; align-items: stretch; }
+  .stage-col { gap: 6px; justify-content: center; }
+  .mobile-hud { display: none; }
+  .telemetry-card { display: block; }
+  .info-card { display: none; }
+  .stage-wrap { position: relative; max-height: calc(100dvh - 114px); width: auto; }
+  .stage-overlay { inset: 0; padding: 6px; border-radius: 12px; }
+  .overlay-card { width: 100%; padding: 8px 10px; gap: 4px; }
+  .overlay-title { font-size: 1.05rem; }
+  .overlay-sub, .key-hint-inline { font-size: 0.74rem; }
+  .final-score { font-size: 1.45rem; }
+  .steer-btn { min-height: 44px; }
+  .side-panel { gap: 6px; }
+  .card { padding: 7px 10px; }
+  .stat-grid { gap: 4px; }
+  .stat-num { font-size: 1.15rem; }
+  .action-card { display: flex; flex-direction: column; gap: 6px; }
+  .action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  #pauseBtn { display: inline-flex; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
-<body>
-  <main>
-    <header>
-      <strong dir="ltr">lcd-beat</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+<body data-theme="lcd">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <strong data-text="appTitle">LCD Beat</strong>
+        <span class="meta-line" dir="ltr"><small id="version"></small> · by TaiOne</span>
+      </div>
+      <div class="top-actions">
+        <button id="themeToggle" type="button" class="pill-btn" aria-label="Switch visual theme">LCD</button>
+        <button id="muteBtn" type="button" class="icon-btn" aria-label="Toggle sound" aria-pressed="false">
+          <svg id="iconSoundOn" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
-  </main>
+
+    <main class="workspace">
+      <section class="stage-col" aria-label="LCD handheld screen">
+        <div class="mobile-hud" aria-live="off">
+          <div class="mh-item">
+            <span class="mh-label" data-text="score">Score</span>
+            <output id="mScoreVal" class="num" dir="ltr">0</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="best">Best</span>
+            <output id="mBestVal" class="num" dir="ltr">0</output>
+          </div>
+          <div class="mh-item">
+            <span class="mh-label" data-text="miss">Miss</span>
+            <output id="mMissVal" class="num" dir="ltr">0/3</output>
+          </div>
+          <button id="mPauseBtn" type="button" class="mh-pause" aria-label="Pause">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="9" y1="5" x2="9" y2="19"></line>
+              <line x1="15" y1="5" x2="15" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="stage-wrap">
+          <canvas id="lcd" width="420" height="300" role="img" aria-label="LCD Beat segment display"></canvas>
+
+          <div id="stageOverlay" class="stage-overlay">
+            <div id="panelIdle" class="overlay-card">
+              <p class="overlay-kicker" id="idleModeTag" data-text="gameA">GAME A</p>
+              <h1 class="overlay-title" data-text="appTitle">LCD Beat</h1>
+              <p class="overlay-sub" data-text="tagline">Two buttons. Pure LCD rhythm.</p>
+              <button id="startBtn" type="button" class="primary-btn" data-text="start">Start</button>
+              <p class="key-hint-inline" data-text="hintStart">← → or Left / Right Buttons</p>
+            </div>
+
+            <div id="panelPaused" class="overlay-card" hidden>
+              <h2 class="overlay-title" data-text="paused">Paused</h2>
+              <div class="overlay-actions">
+                <button id="resumeBtn" type="button" class="primary-btn" data-text="resume">Resume</button>
+                <button id="overlayRestartBtn" type="button" class="secondary-btn" data-text="restart">Restart</button>
+              </div>
+            </div>
+
+            <div id="panelGameOver" class="overlay-card" hidden>
+              <span id="newBestBadge" class="badge-new" data-text="newBest" hidden>New Best</span>
+              <h2 class="overlay-title" data-text="gameOver">Game Over</h2>
+              <output id="finalScoreVal" class="final-score num" dir="ltr">0</output>
+              <div class="overlay-actions">
+                <button id="retryBtn" type="button" class="primary-btn" data-text="playAgain">Play Again</button>
+                <button id="overlayShareBtn" type="button" class="secondary-btn" data-text="shareChallenge">Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="touch-controls" dir="ltr">
+          <button id="btnLeft" type="button" class="steer-btn" aria-label="Move Left">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button id="btnRight" type="button" class="steer-btn" aria-label="Move Right">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Stats and controls">
+        <div class="card mode-card">
+          <div class="seg-group" role="group" aria-label="Game mode">
+            <button id="modeA" type="button" class="seg-btn active" aria-pressed="true" data-text="gameA">GAME A</button>
+            <button id="modeB" type="button" class="seg-btn" aria-pressed="false" data-text="gameB">GAME B</button>
+          </div>
+        </div>
+
+        <div class="card telemetry-card">
+          <div class="stat-grid">
+            <div class="stat-cell">
+              <span class="stat-label" data-text="score">Score</span>
+              <output id="scoreVal" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="best">Best</span>
+              <output id="bestVal" class="stat-num num" dir="ltr">0</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="miss">Miss</span>
+              <output id="missVal" class="stat-num num" dir="ltr">0 / 3</output>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label" data-text="bpm">Tempo</span>
+              <output id="bpmVal" class="stat-num num" dir="ltr">88</output>
+            </div>
+          </div>
+        </div>
+
+        <div class="card action-card">
+          <div class="action-row">
+            <button id="pauseBtn" type="button" class="secondary-btn" data-text="pause">Pause</button>
+            <button id="restartBtn" type="button" class="secondary-btn" data-text="restart">Restart</button>
+          </div>
+          <button id="share" type="button" class="share-btn" data-text="shareChallenge">Share</button>
+        </div>
+
+        <div class="card info-card">
+          <p class="desk-keys" data-text="deskKeys">← → / A D Move · Space Start · P Pause</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
   <dialog aria-labelledby="guide">
-    <form method="dialog">
+    <form method="dialog" class="dialog-head">
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
@@ -108,7 +369,14 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere }
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+    <div class="how-to">
+      <h3 data-text="howToTitle">How to play</h3>
+      <ul>
+        <li data-text="ruleCatch">Move the catcher left and right in sync with the piezo beat to catch falling LCD segments before they drop.</li>
+        <li data-text="ruleModes">GAME A features 3 classic lanes; GAME B opens 4 faster lanes. Three misses end the game.</li>
+        <li data-text="ruleBonus">Reach 100 or 200 points to clear all accumulated misses — just like classic 1980s handhelds.</li>
+      </ul>
+    </div>
     <p data-text="fixedVersion"></p>
     <footer>
       <p data-text="author"></p>
@@ -797,6 +1065,463 @@ const messages = {
   }
 };
 
+const gameMessages = {
+  "en": {
+    "appTitle": "LCD Beat",
+    "gameA": "GAME A",
+    "gameB": "GAME B",
+    "score": "Score",
+    "best": "Best",
+    "miss": "Miss",
+    "bpm": "Tempo",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "restart": "Restart",
+    "paused": "Paused",
+    "gameOver": "Game Over",
+    "newBest": "New Best",
+    "playAgain": "Play Again",
+    "shareChallenge": "Share",
+    "tagline": "Two buttons. Pure LCD rhythm.",
+    "hintStart": "← → or Left / Right Buttons",
+    "deskKeys": "← → / A D Move · Space Start · P Pause",
+    "howToTitle": "How to play",
+    "ruleCatch": "Move the catcher left and right in sync with the piezo beat to catch falling LCD segments before they drop.",
+    "ruleModes": "GAME A features 3 classic lanes; GAME B opens 4 faster lanes. Three misses end the game.",
+    "ruleBonus": "Reach 100 or 200 points to clear all accumulated misses — just like classic 1980s handhelds."
+  },
+  "zh-TW": {
+    "appTitle": "LCD 雙鍵節拍",
+    "gameA": "GAME A",
+    "gameB": "GAME B",
+    "score": "分數",
+    "best": "最佳",
+    "miss": "失誤",
+    "bpm": "節拍",
+    "start": "開始",
+    "pause": "暫停",
+    "resume": "繼續",
+    "restart": "重來",
+    "paused": "已暫停",
+    "gameOver": "遊戲結束",
+    "newBest": "新紀錄",
+    "playAgain": "再玩一次",
+    "shareChallenge": "分享戰績",
+    "tagline": "左右雙鍵，純段碼 LCD 節拍。",
+    "hintStart": "← → 或點擊左／右大按鍵",
+    "deskKeys": "← → / A D 移動 · 空白鍵 開始 · P 暫停",
+    "howToTitle": "玩法說明",
+    "ruleCatch": "跟著單音蜂鳴節拍左右移動接球手，在段碼落到底部前即時接住所有落下物。",
+    "ruleModes": "GAME A 為經典 3 軌；GAME B 挑戰高速 4 軌。累計 3 次失誤即結束。",
+    "ruleBonus": "致敬 80 年代經典掌機規則：達到 100 分與 200 分時自動清除所有失誤！"
+  },
+  "zh-CN": {
+    "appTitle": "LCD 双键节拍",
+    "gameA": "GAME A",
+    "gameB": "GAME B",
+    "score": "分数",
+    "best": "最佳",
+    "miss": "失误",
+    "bpm": "节拍",
+    "start": "开始",
+    "pause": "暂停",
+    "resume": "继续",
+    "restart": "重来",
+    "paused": "已暂停",
+    "gameOver": "游戏结束",
+    "newBest": "新纪录",
+    "playAgain": "再玩一次",
+    "shareChallenge": "分享战绩",
+    "tagline": "左右双键，纯段码 LCD 节拍。",
+    "hintStart": "← → 或点击左／右大按键",
+    "deskKeys": "← → / A D 移动 · 空格 开始 · P 暂停",
+    "howToTitle": "玩法说明",
+    "ruleCatch": "跟着蜂鸣节拍左右移动接球手，在段码落到底部前及时接住所有落下物。",
+    "ruleModes": "GAME A 为经典 3 轨；GAME B 挑战高速 4 轨。累计 3 次失误即结束。",
+    "ruleBonus": "致敬 80 年代经典掌机规则：达到 100 分与 200 分时自动清除所有失误！"
+  },
+  "ja": {
+    "appTitle": "LCD ビート",
+    "gameA": "GAME A",
+    "gameB": "GAME B",
+    "score": "スコア",
+    "best": "ベスト",
+    "miss": "ミス",
+    "bpm": "テンポ",
+    "start": "スタート",
+    "pause": "一時停止",
+    "resume": "再開",
+    "restart": "リスタート",
+    "paused": "一時停止中",
+    "gameOver": "ゲームオーバー",
+    "newBest": "新記録",
+    "playAgain": "もう一度",
+    "shareChallenge": "共有",
+    "tagline": "2ボタンだけで刻む純LCDリズム。",
+    "hintStart": "← → または左右ボタン",
+    "deskKeys": "← → / A D 移動 · Space 開始 · P 一時停止",
+    "howToTitle": "遊び方",
+    "ruleCatch": "電子音のリズムに合わせて左右へ動き、落下するLCDセグメントをキャッチしましょう。",
+    "ruleModes": "GAME Aは3レーン、GAME Bは高速4レーン。3ミスで終了です。",
+    "ruleBonus": "100点・200点到達でミスが全回復する懐かしの携帯機ルール搭載！"
+  },
+  "ko": {
+    "appTitle": "LCD 비트",
+    "gameA": "GAME A",
+    "gameB": "GAME B",
+    "score": "점수",
+    "best": "최고",
+    "miss": "실수",
+    "bpm": "템포",
+    "start": "시작",
+    "pause": "일시정지",
+    "resume": "계속",
+    "restart": "다시 시작",
+    "paused": "일시정지",
+    "gameOver": "게임 오버",
+    "newBest": "신기록",
+    "playAgain": "다시 플레이",
+    "shareChallenge": "공유",
+    "tagline": "두 버튼으로 즐기는 순수 LCD 리듬.",
+    "hintStart": "← → 또는 좌/우 버튼",
+    "deskKeys": "← → / A D 이동 · Space 시작 · P 일시정지",
+    "howToTitle": "플레이 방법",
+    "ruleCatch": "전자음 박자에 맞춰 좌우로 이동하며 떨어지는 LCD 세그먼트를 받아내세요.",
+    "ruleModes": "GAME A는 3레인, GAME B는 고속 4레인이며 3번 놓치면 종료됩니다.",
+    "ruleBonus": "100점과 200점 달성 시 누적 실수가 모두 초기화됩니다!"
+  },
+  "es": {
+    "appTitle": "LCD Beat",
+    "gameA": "JUEGO A",
+    "gameB": "JUEGO B",
+    "score": "Puntos",
+    "best": "Mejor",
+    "miss": "Fallos",
+    "bpm": "Ritmo",
+    "start": "Iniciar",
+    "pause": "Pausa",
+    "resume": "Seguir",
+    "restart": "Reiniciar",
+    "paused": "En pausa",
+    "gameOver": "Fin del juego",
+    "newBest": "Nuevo récord",
+    "playAgain": "Jugar de nuevo",
+    "shareChallenge": "Compartir",
+    "tagline": "Dos botones. Puro ritmo LCD.",
+    "hintStart": "← → o botones Izq. / Der.",
+    "deskKeys": "← → / A D Mover · Espacio Iniciar · P Pausa",
+    "howToTitle": "Cómo jugar",
+    "ruleCatch": "Muévete al compás de los pitidos para atrapar cada segmento antes de que caiga.",
+    "ruleModes": "JUEGO A tiene 3 carriles; JUEGO B abre 4 carriles más rápidos. 3 fallos terminan la partida.",
+    "ruleBonus": "Al llegar a 100 o 200 puntos se borran todos los fallos acumulados."
+  },
+  "pt": {
+    "appTitle": "LCD Beat",
+    "gameA": "JOGO A",
+    "gameB": "JOGO B",
+    "score": "Pontos",
+    "best": "Melhor",
+    "miss": "Erros",
+    "bpm": "Ritmo",
+    "start": "Iniciar",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "restart": "Reiniciar",
+    "paused": "Pausado",
+    "gameOver": "Fim de jogo",
+    "newBest": "Novo recorde",
+    "playAgain": "Jogar novamente",
+    "shareChallenge": "Compartilhar",
+    "tagline": "Dois botões. Puro ritmo LCD.",
+    "hintStart": "← → ou botões Esq. / Dir.",
+    "deskKeys": "← → / A D Mover · Espaço Iniciar · P Pausar",
+    "howToTitle": "Como jogar",
+    "ruleCatch": "Mova-se no ritmo dos bipes para pegar os segmentos LCD antes que caiam.",
+    "ruleModes": "JOGO A tem 3 faixas; JOGO B tem 4 faixas mais rápidas. 3 erros encerram.",
+    "ruleBonus": "Ao atingir 100 ou 200 pontos todos os erros são zerados."
+  },
+  "fr": {
+    "appTitle": "LCD Beat",
+    "gameA": "JEU A",
+    "gameB": "JEU B",
+    "score": "Score",
+    "best": "Record",
+    "miss": "Ratés",
+    "bpm": "Tempo",
+    "start": "Démarrer",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "restart": "Recommencer",
+    "paused": "En pause",
+    "gameOver": "Partie terminée",
+    "newBest": "Nouveau record",
+    "playAgain": "Rejouer",
+    "shareChallenge": "Partager",
+    "tagline": "Deux boutons. Pur rythme LCD.",
+    "hintStart": "← → ou boutons Gauche / Droite",
+    "deskKeys": "← → / A D Bouger · Espace Démarrer · P Pause",
+    "howToTitle": "Règles du jeu",
+    "ruleCatch": "Déplacez-vous au rythme des bips pour rattraper chaque segment LCD avant la chute.",
+    "ruleModes": "JEU A propose 3 pistes ; JEU B 4 pistes rapides. 3 ratés mettent fin à la partie.",
+    "ruleBonus": "Atteignez 100 ou 200 points pour effacer tous les ratés accumulés."
+  },
+  "de": {
+    "appTitle": "LCD Beat",
+    "gameA": "SPIEL A",
+    "gameB": "SPIEL B",
+    "score": "Punkte",
+    "best": "Rekord",
+    "miss": "Fehler",
+    "bpm": "Tempo",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Weiter",
+    "restart": "Neustart",
+    "paused": "Pausiert",
+    "gameOver": "Spiel vorbei",
+    "newBest": "Neuer Rekord",
+    "playAgain": "Nochmal",
+    "shareChallenge": "Teilen",
+    "tagline": "Zwei Tasten. Purer LCD-Takt.",
+    "hintStart": "← → oder Links / Rechts",
+    "deskKeys": "← → / A D Bewegen · Leertaste Start · P Pause",
+    "howToTitle": "Spielanleitung",
+    "ruleCatch": "Bewege dich im Takt der Pieptöne, um fallende LCD-Segmente aufzufangen.",
+    "ruleModes": "SPIEL A hat 3 Spuren; SPIEL B 4 schnellere Spuren. 3 Fehler beenden das Spiel.",
+    "ruleBonus": "Bei 100 und 200 Punkten werden alle bisherigen Fehler gelöscht!"
+  },
+  "it": {
+    "appTitle": "LCD Beat",
+    "gameA": "GIOCO A",
+    "gameB": "GIOCO B",
+    "score": "Punti",
+    "best": "Record",
+    "miss": "Errori",
+    "bpm": "Ritmo",
+    "start": "Avvia",
+    "pause": "Pausa",
+    "resume": "Riprendi",
+    "restart": "Ricomincia",
+    "paused": "In pausa",
+    "gameOver": "Fine partita",
+    "newBest": "Nuovo record",
+    "playAgain": "Rigioca",
+    "shareChallenge": "Condividi",
+    "tagline": "Due tasti. Puro ritmo LCD.",
+    "hintStart": "← → o pulsanti Sinistra / Destra",
+    "deskKeys": "← → / A D Muovi · Spazio Avvia · P Pausa",
+    "howToTitle": "Come giocare",
+    "ruleCatch": "Spostati a ritmo di bip per afferrare i segmenti LCD prima che cadano.",
+    "ruleModes": "GIOCO A ha 3 corsie; GIOCO B 4 corsie più veloci. 3 errori terminano la partita.",
+    "ruleBonus": "A 100 e 200 punti tutti gli errori vengono azzerati."
+  },
+  "ru": {
+    "appTitle": "LCD Beat",
+    "gameA": "ИГРА A",
+    "gameB": "ИГРА B",
+    "score": "Счёт",
+    "best": "Рекорд",
+    "miss": "Промахи",
+    "bpm": "Темп",
+    "start": "Старт",
+    "pause": "Пауза",
+    "resume": "Продолжить",
+    "restart": "Заново",
+    "paused": "Пауза",
+    "gameOver": "Конец игры",
+    "newBest": "Новый рекорд",
+    "playAgain": "Ещё раз",
+    "shareChallenge": "Поделиться",
+    "tagline": "Две кнопки. Чистый LCD-ритм.",
+    "hintStart": "← → или кнопки Влево / Вправо",
+    "deskKeys": "← → / A D Движение · Пробел Старт · P Пауза",
+    "howToTitle": "Как играть",
+    "ruleCatch": "Двигайтесь в такт сигналам и ловите падающие LCD-сегменты.",
+    "ruleModes": "ИГРА A — 3 линии, ИГРА B — 4 быстрые линии. Три промаха завершают игру.",
+    "ruleBonus": "На 100 и 200 очках все накопленные промахи сбрасываются!"
+  },
+  "tr": {
+    "appTitle": "LCD Beat",
+    "gameA": "OYUN A",
+    "gameB": "OYUN B",
+    "score": "Puan",
+    "best": "En İyi",
+    "miss": "Hata",
+    "bpm": "Tempo",
+    "start": "Başla",
+    "pause": "Duraklat",
+    "resume": "Devam",
+    "restart": "Yeniden",
+    "paused": "Duraklatıldı",
+    "gameOver": "Oyun Bitti",
+    "newBest": "Yeni Rekor",
+    "playAgain": "Tekrar Oyna",
+    "shareChallenge": "Paylaş",
+    "tagline": "İki tuş. Saf LCD ritmi.",
+    "hintStart": "← → veya Sol / Sağ tuşları",
+    "deskKeys": "← → / A D Hareket · Boşluk Başla · P Duraklat",
+    "howToTitle": "Nasıl oynanır",
+    "ruleCatch": "Bip ritmine uyarak sağa sola geç ve düşen LCD segmentlerini yakala.",
+    "ruleModes": "OYUN A 3 şerit, OYUN B daha hızlı 4 şerit sunar. 3 hata oyunu bitirir.",
+    "ruleBonus": "100 ve 200 puana ulaşınca biriken tüm hatalar sıfırlanır!"
+  },
+  "ar": {
+    "appTitle": "LCD Beat",
+    "gameA": "لعبة A",
+    "gameB": "لعبة B",
+    "score": "النقاط",
+    "best": "الأفضل",
+    "miss": "أخطاء",
+    "bpm": "الإيقاع",
+    "start": "ابدأ",
+    "pause": "إيقاف",
+    "resume": "متابعة",
+    "restart": "إعادة",
+    "paused": "متوقف",
+    "gameOver": "انتهت اللعبة",
+    "newBest": "رقم جديد",
+    "playAgain": "العب مجددًا",
+    "shareChallenge": "مشاركة",
+    "tagline": "زرّان فقط. إيقاع LCD خالص.",
+    "hintStart": "← → أو زرا اليمين واليسار",
+    "deskKeys": "← → / A D تحريك · مسافة بدء · P إيقاف",
+    "howToTitle": "طريقة اللعب",
+    "ruleCatch": "تحرك يمينًا ويسارًا مع النبضات لالتقاط قطع LCD قبل سقوطها.",
+    "ruleModes": "لعبة A بثلاثة مسارات؛ لعبة B بأربعة مسارات أسرع. 3 أخطاء تنهي الجولة.",
+    "ruleBonus": "عند بلوغ 100 أو 200 نقطة تُمسح جميع الأخطاء المتراكمة!"
+  },
+  "hi": {
+    "appTitle": "LCD Beat",
+    "gameA": "गेम A",
+    "gameB": "गेम B",
+    "score": "स्कोर",
+    "best": "सर्वश्रेष्ठ",
+    "miss": "चूक",
+    "bpm": "गति",
+    "start": "शुरू करें",
+    "pause": "रोकें",
+    "resume": "जारी रखें",
+    "restart": "फिर शुरू",
+    "paused": "रुका हुआ",
+    "gameOver": "खेल समाप्त",
+    "newBest": "नया रिकॉर्ड",
+    "playAgain": "फिर खेलें",
+    "shareChallenge": "साझा करें",
+    "tagline": "दो बटन। शुद्ध LCD ताल।",
+    "hintStart": "← → या बायाँ / दायाँ बटन",
+    "deskKeys": "← → / A D चलें · Space शुरू · P रोकें",
+    "howToTitle": "कैसे खेलें",
+    "ruleCatch": "बीप की ताल के साथ बाएँ-दाएँ चलकर गिरते LCD खंडों को पकड़ें।",
+    "ruleModes": "गेम A में 3 लेन और गेम B में तेज़ 4 लेन हैं। 3 चूक पर खेल समाप्त।",
+    "ruleBonus": "100 या 200 अंक पाने पर सभी पुरानी चूकें माफ़ हो जाती हैं!"
+  },
+  "bn": {
+    "appTitle": "LCD Beat",
+    "gameA": "গেম A",
+    "gameB": "গেম B",
+    "score": "স্কোর",
+    "best": "সেরা",
+    "miss": "মিস",
+    "bpm": "গতি",
+    "start": "শুরু",
+    "pause": "বিরতি",
+    "resume": "চালিয়ে যান",
+    "restart": "আবার শুরু",
+    "paused": "বিরতি",
+    "gameOver": "খেলা শেষ",
+    "newBest": "নতুন রেকর্ড",
+    "playAgain": "আবার খেলুন",
+    "shareChallenge": "শেয়ার",
+    "tagline": "দুই বোতাম। খাঁটি LCD তাল।",
+    "hintStart": "← → বা বাম / ডান বোতাম",
+    "deskKeys": "← → / A D সরান · Space শুরু · P বিরতি",
+    "howToTitle": "খেলার নিয়ম",
+    "ruleCatch": "বিপ তালের সাথে ডানে-বামে সরে পড়া LCD অংশগুলো ধরুন।",
+    "ruleModes": "গেম A-তে ৩ লেন, গেম B-তে দ্রুত ৪ লেন। ৩ মিসে খেলা শেষ।",
+    "ruleBonus": "১০০ বা ২০০ স্কোরে সব মিস মুছে যায়!"
+  },
+  "id": {
+    "appTitle": "LCD Beat",
+    "gameA": "GAME A",
+    "gameB": "GAME B",
+    "score": "Skor",
+    "best": "Terbaik",
+    "miss": "Luput",
+    "bpm": "Tempo",
+    "start": "Mulai",
+    "pause": "Jeda",
+    "resume": "Lanjut",
+    "restart": "Ulang",
+    "paused": "Dijeda",
+    "gameOver": "Permainan Selesai",
+    "newBest": "Rekor Baru",
+    "playAgain": "Main Lagi",
+    "shareChallenge": "Bagikan",
+    "tagline": "Dua tombol. Ritme LCD murni.",
+    "hintStart": "← → atau tombol Kiri / Kanan",
+    "deskKeys": "← → / A D Gerak · Spasi Mulai · P Jeda",
+    "howToTitle": "Cara bermain",
+    "ruleCatch": "Gerak kiri/kanan mengikuti ketukan bip untuk menangkap segmen LCD yang jatuh.",
+    "ruleModes": "GAME A memiliki 3 jalur; GAME B membuka 4 jalur cepat. 3 kali luput selesai.",
+    "ruleBonus": "Capai 100 atau 200 poin untuk menghapus semua luput!"
+  },
+  "vi": {
+    "appTitle": "LCD Beat",
+    "gameA": "GAME A",
+    "gameB": "GAME B",
+    "score": "Điểm",
+    "best": "Tốt nhất",
+    "miss": "Hụt",
+    "bpm": "Nhịp",
+    "start": "Bắt đầu",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "restart": "Chơi lại",
+    "paused": "Đã tạm dừng",
+    "gameOver": "Kết thúc",
+    "newBest": "Kỷ lục mới",
+    "playAgain": "Chơi lại",
+    "shareChallenge": "Chia sẻ",
+    "tagline": "Hai nút bấm. Nhịp điệu LCD thuần túy.",
+    "hintStart": "← → hoặc nút Trái / Phải",
+    "deskKeys": "← → / A D Di chuyển · Space Bắt đầu · P Tạm dừng",
+    "howToTitle": "Cách chơi",
+    "ruleCatch": "Di chuyển trái/phải theo nhịp bíp để hứng từng chấm LCD rơi xuống.",
+    "ruleModes": "GAME A có 3 làn cổ điển; GAME B 4 làn nhanh hơn. Hụt 3 lần sẽ kết thúc.",
+    "ruleBonus": "Đạt 100 hoặc 200 điểm sẽ xóa sạch mọi lần hụt trước đó!"
+  },
+  "th": {
+    "appTitle": "LCD Beat",
+    "gameA": "เกม A",
+    "gameB": "เกม B",
+    "score": "คะแนน",
+    "best": "ดีที่สุด",
+    "miss": "พลาด",
+    "bpm": "จังหวะ",
+    "start": "เริ่ม",
+    "pause": "หยุดชั่วคราว",
+    "resume": "เล่นต่อ",
+    "restart": "เริ่มใหม่",
+    "paused": "หยุดชั่วคราว",
+    "gameOver": "จบเกม",
+    "newBest": "สถิติใหม่",
+    "playAgain": "เล่นอีกครั้ง",
+    "shareChallenge": "แชร์",
+    "tagline": "สองปุ่ม จังหวะ LCD ขนานแท้",
+    "hintStart": "← → หรือปุ่ม ซ้าย / ขวา",
+    "deskKeys": "← → / A D เดิน · Space เริ่ม · P หยุด",
+    "howToTitle": "วิธีเล่น",
+    "ruleCatch": "เลื่อนซ้ายขวาตามจังหวะเสียงบี๊บเพื่อรับวัตถุ LCD ที่ตกลงมาให้ทัน",
+    "ruleModes": "เกม A มี 3 เลน เกม B มี 4 เลนเร็วขึ้น พลาดครบ 3 ครั้งจบเกม",
+    "ruleBonus": "ทำคะแนนถึง 100 หรือ 200 จะล้างจำนวนครั้งที่พลาดทั้งหมดทันที!"
+  }
+};
+
+for (const [lang, extra] of Object.entries(gameMessages)) {
+  if (messages[lang]) Object.assign(messages[lang], extra);
+}
+
 function matchLanguage(tag) {
   if (!tag) return;
   const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
@@ -818,90 +1543,441 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 <script>
 'use strict';
 
-const el = id => document.getElementById(id);
-const storageKey = 'lcd-beat.language';
-const language = el('language');
-const dialog = document.querySelector('dialog');
-const toast = el('toast');
-let toastTimer = 0;
-function showToast(message, durationMs = 1800) {
-  if (!toast) return;
-  clearTimeout(toastTimer);
-  toast.textContent = String(message ?? '');
-  if (typeof toast.showPopover === 'function') {
-    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    try { toast.showPopover(); } catch {}
-  }
-  toast.classList.add('show');
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-    if (typeof toast.hidePopover === 'function') {
-      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
-    }
-  }, durationMs);
-}
-let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
-try { choice ||= matchLanguage(localStorage.getItem(storageKey)); } catch {}
-el('version').textContent = RELEASE;
-language.add(new Option('', 'auto'));
-for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name,code));
+(function (root) {
+  // Game & Watch style discrete-tick LCD catcher:
+  // 4 chutes (0: Top-Left, 1: Bottom-Left, 2: Top-Right, 3: Bottom-Right)
+  // Player stands at Left (pos 0) or Right (pos 1) — wait: 3 positions (0=Left, 1=Center, 2=Right)
+  // with 3 chutes (Left, Center, Right) in Game A and 4 chutes mapped to 4 positions (0..3) in Game B!
+  // Keeping pure LEFT / RIGHT 2-button control!
+  const FIXED_DT = 1 / 60;
+  const STEPS = 5; // 0..4 discrete LCD segments per lane (step 4 = catch line)
+  const MAX_MISS = 3;
 
-function translate() {
-  const code = choice || detectLanguage(navigator.languages, navigator.language);
-  const t = messages[code];
-  document.documentElement.lang = code;
-  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
-  language.options[0].textContent = t.auto;
-  language.value = choice || 'auto';
-  for (const id of ['language','help','close']) el(id).setAttribute('aria-label',t[id]);
-  for (const node of document.querySelectorAll('[data-text]')) node.textContent = t[node.dataset.text];
-  const moreApps = el('moreApps');
-  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
-  const fb = el('feedback');
-  if (fb) {
-    const ver = typeof RELEASE === 'string' ? RELEASE : '';
-    const params = new URLSearchParams({ app: 'lcd-beat', v: ver, lang: code });
-    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  function hashSeed(str) {
+    let h = 2166136261 >>> 0;
+    const s = String(str ?? 'lcd-beat');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h || 1;
   }
-}
-language.onchange = () => {
-  choice = matchLanguage(language.value);
-  try {
-    if (choice) localStorage.setItem(storageKey, choice);
-    else localStorage.removeItem(storageKey);
-  } catch {}
-  if (location.protocol !== 'file:') {
-    const url = new URL(location.href);
-    url.searchParams.delete('lang');
-    history.replaceState(null,'',url);
+
+  function createRng(seedValue) {
+    let a = typeof seedValue === 'number' ? (seedValue >>> 0) || 1 : hashSeed(seedValue);
+    return function next() {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
   }
-  translate();
-};
-window.addEventListener('languagechange',()=>{ if (!choice) translate(); });
-el('help').onclick = () => dialog.showModal();
-const shareBtn = el('share');
-if (shareBtn) {
-  // For result/interactive apps, move #share to the main page and include a readable summary (R053/R102).
-  shareBtn.onclick = async () => {
-    const code = choice || detectLanguage(navigator.languages, navigator.language);
-    const t = messages[code];
-    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
-    const title = document.title;
-    const summary = url ? `${title} — ${url}` : title;
-    if (typeof navigator.share === 'function') {
-      try {
-        await navigator.share(url ? { title, text: title, url } : { title, text: title });
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
+
+  function createInitialState(options = {}) {
+    const mode = options.mode === 'B' ? 'B' : 'A'; // Game A: 3 lanes, Game B: 4 lanes
+    const lanes = mode === 'B' ? 4 : 3;
+    const seed = options.seed ? String(options.seed) : `G${Math.floor(Math.random() * 1e9).toString(36)}`;
+    return {
+      status: 'idle', // 'idle' | 'playing' | 'paused' | 'gameover'
+      mode,
+      lanes,
+      seed,
+      catcher: Math.floor(lanes / 2), // 0 .. lanes-1
+      items: [], // { lane, step }
+      score: 0,
+      misses: 0,
+      tickTimer: 0,
+      tickInterval: mode === 'B' ? 0.56 : 0.68,
+      tickCount: 0,
+      missFlash: 0,
+      events: [],
+      _rng: createRng(seed)
+    };
+  }
+
+  function startRun(state, options = {}) {
+    const mode = options.mode || state.mode || 'A';
+    const next = createInitialState({ mode, seed: options.seed });
+    next.status = 'playing';
+    // Spawn first item right away so LCD feels alive on beat 1
+    next.items.push({ lane: Math.floor(next._rng() * next.lanes), step: 0 });
+    return next;
+  }
+
+  function pauseGame(state) {
+    if (state.status !== 'playing') return false;
+    state.status = 'paused';
+    return true;
+  }
+
+  function resumeGame(state) {
+    if (state.status !== 'paused') return false;
+    state.status = 'playing';
+    return true;
+  }
+
+  function moveCatcher(state, dir) {
+    if (state.status !== 'playing') return false;
+    const next = Math.max(0, Math.min(state.lanes - 1, state.catcher + dir));
+    if (next === state.catcher) return false;
+    state.catcher = next;
+    state.events.push({ type: 'move', pos: next });
+    return true;
+  }
+
+  function advanceBeat(state) {
+    state.tickCount += 1;
+    let caught = false;
+    let missed = false;
+
+    for (let i = state.items.length - 1; i >= 0; i--) {
+      const it = state.items[i];
+      it.step += 1;
+      if (it.step >= STEPS) {
+        if (it.lane === state.catcher) {
+          state.score += 1;
+          caught = true;
+          // Classic Game & Watch mercy: clear misses at 100 and 200 points
+          if ((state.score === 100 || state.score === 200) && state.misses > 0) {
+            state.misses = 0;
+            state.events.push({ type: 'bonus' });
+          }
+        } else {
+          state.misses += 1;
+          state.missFlash = 0.45;
+          missed = true;
+        }
+        state.items.splice(i, 1);
       }
     }
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-      try {
-        await navigator.clipboard.writeText(summary);
-        showToast(t.shareCopied);
+
+    if (caught) state.events.push({ type: 'catch', score: state.score });
+    if (missed) {
+      if (state.misses >= MAX_MISS) {
+        state.status = 'gameover';
+        state.events.push({ type: 'gameover', score: state.score });
         return;
+      }
+      state.events.push({ type: 'miss', misses: state.misses });
+    }
+
+    // Progressive tempo tightening
+    const baseInt = state.mode === 'B' ? 0.56 : 0.68;
+    state.tickInterval = Math.max(0.24, baseInt - Math.floor(state.score / 10) * 0.025);
+
+    // Spawn new item with fairness guarantee (never two items reaching catch line on same beat in different lanes)
+    const maxActive = Math.min(state.lanes, 2 + Math.floor(state.score / 25));
+    const hasStep0 = state.items.some(it => it.step === 0);
+    if (!hasStep0 && state.items.length < maxActive && (state.items.length === 0 || state._rng() < 0.68)) {
+      const lane = Math.floor(state._rng() * state.lanes);
+      state.items.push({ lane, step: 0 });
+    }
+
+    state.events.push({ type: 'tick' });
+  }
+
+  function stepFixed(state, dt = FIXED_DT) {
+    state.events = [];
+    if (state.missFlash > 0) state.missFlash = Math.max(0, state.missFlash - dt);
+    if (state.status !== 'playing') return state;
+
+    state.tickTimer += dt;
+    while (state.tickTimer >= state.tickInterval && state.status === 'playing') {
+      state.tickTimer -= state.tickInterval;
+      advanceBeat(state);
+    }
+    return state;
+  }
+
+  const api = {
+    FIXED_DT,
+    STEPS,
+    MAX_MISS,
+    createInitialState,
+    startRun,
+    pauseGame,
+    resumeGame,
+    moveCatcher,
+    stepFixed
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.LcdBeatEngine = api;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>
+'use strict';
+
+(function (root) {
+  let ctx = null;
+  let muted = false;
+
+  function ensureContext() {
+    if (muted) return null;
+    if (!ctx && typeof AudioContext !== 'undefined') {
+      try { ctx = new AudioContext(); } catch { return null; }
+    }
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  function beep(freq, dur, gainVal = 0.065, delay = 0) {
+    const ac = ensureContext();
+    if (!ac) return;
+    const now = ac.currentTime + delay;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(gainVal, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.008);
+  }
+
+  const api = {
+    setMuted(val) { muted = Boolean(val); },
+    tick() { beep(980, 0.024, 0.035); },
+    move() { beep(640, 0.022, 0.045); },
+    catch() { beep(1480, 0.055, 0.07); },
+    miss() {
+      beep(320, 0.12, 0.08, 0);
+      beep(220, 0.16, 0.08, 0.13);
+    },
+    bonus() {
+      beep(1046, 0.06, 0.07, 0);
+      beep(1318, 0.06, 0.07, 0.07);
+      beep(1568, 0.10, 0.07, 0.14);
+    },
+    release() {
+      if (!ctx) return;
+      try {
+        if (typeof ctx.close === 'function') ctx.close().catch(() => {});
+        else if (typeof ctx.suspend === 'function') ctx.suspend().catch(() => {});
       } catch {}
+      ctx = null;
+    }
+  };
+
+  if (typeof root.addEventListener === 'function') {
+    root.addEventListener('pagehide', () => api.release());
+  }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.LcdBeatAudio = api;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script>
+<script>
+'use strict';
+
+(() => {
+  const Engine = globalThis.LcdBeatEngine;
+  const AudioFx = globalThis.LcdBeatAudio;
+  const el = id => document.getElementById(id);
+
+  const STORAGE = {
+    lang: 'lcd-beat.language',
+    theme: 'lcd-beat.theme',
+    muted: 'lcd-beat.muted',
+    bestA: 'lcd-beat.best.A',
+    bestB: 'lcd-beat.best.B'
+  };
+
+  const language = el('language');
+  const dialog = document.querySelector('dialog');
+  const toast = el('toast');
+  let toastTimer = 0;
+
+  function showToast(message, durationMs = 1800) {
+    if (!toast) return;
+    clearTimeout(toastTimer);
+    toast.textContent = String(message ?? '');
+    if (typeof toast.showPopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      try { toast.showPopover(); } catch {}
+    }
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      if (typeof toast.hidePopover === 'function') {
+        try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+      }
+    }, durationMs);
+  }
+
+  let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+  try { choice ||= matchLanguage(localStorage.getItem(STORAGE.lang)); } catch {}
+  el('version').textContent = RELEASE;
+  language.add(new Option('', 'auto'));
+  for (const [code, text] of Object.entries(messages)) {
+    language.add(new Option(text.name, code));
+  }
+
+  function currentT() {
+    const code = choice || detectLanguage(navigator.languages, navigator.language);
+    return { code, t: messages[code] || messages.en };
+  }
+  function readStore(key, fallback = '') {
+    try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch { return fallback; }
+  }
+  function writeStore(key, val) { try { localStorage.setItem(key, String(val)); } catch {} }
+
+  // Default to authentic LCD theme for LCD Beat, toggleable to GEO
+  let theme = readStore(STORAGE.theme, 'lcd') === 'geo' ? 'geo' : 'lcd';
+  let muted = readStore(STORAGE.muted, '0') === '1';
+  AudioFx.setMuted(muted);
+
+  function getBest(mode) {
+    return parseInt(readStore(mode === 'B' ? STORAGE.bestB : STORAGE.bestA, '0'), 10) || 0;
+  }
+  function saveBest(mode, score) {
+    if (score > getBest(mode)) {
+      writeStore(mode === 'B' ? STORAGE.bestB : STORAGE.bestA, score);
+      return true;
+    }
+    return false;
+  }
+
+  let state = Engine.createInitialState({ mode: 'A' });
+  let isNewBest = false;
+
+  globalThis.webAppCanReload = () => state.status === 'idle' || state.status === 'gameover';
+
+  function applyTheme() {
+    document.body.dataset.theme = theme;
+    el('themeToggle').textContent = theme === 'lcd' ? 'LCD' : 'GEO';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'lcd' ? '#d9dfc9' : '#f5f3ec');
+  }
+  function applyMuteUI() {
+    el('muteBtn').setAttribute('aria-pressed', String(muted));
+    el('iconSoundOn').hidden = muted;
+    el('iconSoundOff').hidden = !muted;
+  }
+
+  function syncUI() {
+    const { t } = currentT();
+    const best = Math.max(state.score, getBest(state.mode));
+    const bpm = Math.round(60 / state.tickInterval);
+
+    el('scoreVal').textContent = String(state.score);
+    el('bestVal').textContent = String(best);
+    el('missVal').textContent = `${state.misses} / ${Engine.MAX_MISS}`;
+    el('bpmVal').textContent = String(bpm);
+
+    el('mScoreVal').textContent = String(state.score);
+    el('mBestVal').textContent = String(best);
+    el('mMissVal').textContent = `${state.misses}/${Engine.MAX_MISS}`;
+
+    el('modeA').classList.toggle('active', state.mode === 'A');
+    el('modeA').setAttribute('aria-pressed', String(state.mode === 'A'));
+    el('modeB').classList.toggle('active', state.mode === 'B');
+    el('modeB').setAttribute('aria-pressed', String(state.mode === 'B'));
+    el('idleModeTag').textContent = state.mode === 'B' ? (t.gameB || 'GAME B') : (t.gameA || 'GAME A');
+
+    const pauseDisabled = state.status === 'idle' || state.status === 'gameover';
+    el('pauseBtn').disabled = pauseDisabled;
+    el('pauseBtn').textContent = state.status === 'paused' ? t.resume : t.pause;
+    el('mPauseBtn').disabled = pauseDisabled;
+
+    el('stageOverlay').hidden = state.status === 'playing';
+    el('panelIdle').hidden = state.status !== 'idle';
+    el('panelPaused').hidden = state.status !== 'paused';
+    el('panelGameOver').hidden = state.status !== 'gameover';
+
+    if (state.status === 'gameover') {
+      el('newBestBadge').hidden = !isNewBest;
+      el('finalScoreVal').textContent = String(state.score);
+    }
+  }
+
+  function translate() {
+    const { code, t } = currentT();
+    document.documentElement.lang = code;
+    document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    document.title = t.appTitle || 'LCD Beat';
+    language.options[0].textContent = t.auto;
+    language.value = choice || 'auto';
+    for (const id of ['language', 'help', 'close']) {
+      if (el(id) && t[id]) el(id).setAttribute('aria-label', t[id]);
+    }
+    for (const node of document.querySelectorAll('[data-text]')) {
+      const key = node.dataset.text;
+      if (t[key] !== undefined) node.textContent = t[key];
+    }
+    const moreApps = el('moreApps');
+    if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+    const fb = el('feedback');
+    if (fb) {
+      const ver = typeof RELEASE === 'string' ? RELEASE : '';
+      const params = new URLSearchParams({ app: 'lcd-beat', v: ver, lang: code });
+      fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+    }
+    syncUI();
+  }
+
+  language.onchange = () => {
+    choice = matchLanguage(language.value);
+    try {
+      if (choice) localStorage.setItem(STORAGE.lang, choice);
+      else localStorage.removeItem(STORAGE.lang);
+    } catch {}
+    if (location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+    }
+    translate();
+  };
+  window.addEventListener('languagechange', () => { if (!choice) translate(); });
+
+  function handleStart(modeOverride = null) {
+    const mode = modeOverride || state.mode;
+    isNewBest = false;
+    state = Engine.startRun(state, { mode });
+    syncUI();
+  }
+
+  function handleModeSwitch(mode) {
+    isNewBest = false;
+    state = Engine.createInitialState({ mode });
+    syncUI();
+  }
+
+  function handleMove(dir) {
+    if (state.status === 'idle') {
+      handleStart();
+      return;
+    }
+    if (Engine.moveCatcher(state, dir)) {
+      AudioFx.move();
+    }
+  }
+
+  function handlePauseToggle() {
+    if (state.status === 'playing') { Engine.pauseGame(state); syncUI(); }
+    else if (state.status === 'paused') { Engine.resumeGame(state); syncUI(); }
+  }
+
+  async function handleShare() {
+    const { t } = currentT();
+    const displayScore = state.score > 0 ? state.score : getBest(state.mode);
+    let url = '';
+    if (/^https?:$/.test(location.protocol)) {
+      url = new URL(location.origin + location.pathname).toString();
+    }
+    const title = t.appTitle || 'LCD Beat';
+    const text = `${title} (GAME ${state.mode}) — ${displayScore}`;
+    const summary = url ? `${text}\n${url}` : text;
+    if (typeof navigator.share === 'function') {
+      try { await navigator.share(url ? { title, text, url } : { title, text }); return; } catch (err) { if (err?.name === 'AbortError') return; }
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try { await navigator.clipboard.writeText(summary); showToast(t.shareCopied); return; } catch {}
     }
     try {
       const area = document.createElement('textarea');
@@ -914,20 +1990,167 @@ if (shareBtn) {
       const ok = document.execCommand('copy');
       area.remove();
       showToast(ok ? t.shareCopied : t.shareFailed);
-    } catch {
-      showToast(t.shareFailed);
-    }
-  };
-}
-translate();
+    } catch { showToast(t.shareFailed); }
+  }
 
-// Replace this demo with the actual tool.
-let count = 0;
-globalThis.webAppCanReload = () => count === 0;
-const show = n => { count = n; el('value').textContent = String(n); };
-el('add').onclick = () => show(count + 1);
-el('subtract').onclick = () => show(count - 1);
-el('reset').onclick = () => show(0);
+  el('help').onclick = () => { if (state.status === 'playing') { Engine.pauseGame(state); syncUI(); } dialog.showModal(); };
+  el('themeToggle').onclick = () => { theme = theme === 'lcd' ? 'geo' : 'lcd'; writeStore(STORAGE.theme, theme); applyTheme(); };
+  el('muteBtn').onclick = () => { muted = !muted; AudioFx.setMuted(muted); writeStore(STORAGE.muted, muted ? '1' : '0'); applyMuteUI(); };
+  el('startBtn').onclick = () => handleStart();
+  el('retryBtn').onclick = () => handleStart();
+  el('resumeBtn').onclick = () => handlePauseToggle();
+  el('overlayRestartBtn').onclick = () => handleStart();
+  el('pauseBtn').onclick = () => handlePauseToggle();
+  el('mPauseBtn').onclick = () => handlePauseToggle();
+  el('restartBtn').onclick = () => handleStart();
+  el('modeA').onclick = () => handleModeSwitch('A');
+  el('modeB').onclick = () => handleModeSwitch('B');
+  el('share').onclick = () => handleShare();
+  el('overlayShareBtn').onclick = () => handleShare();
+
+  el('btnLeft').onclick = () => handleMove(-1);
+  el('btnRight').onclick = () => handleMove(1);
+
+  window.addEventListener('keydown', e => {
+    if (dialog.open) return;
+    if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); handleMove(-1); }
+    else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { e.preventDefault(); handleMove(1); }
+    else if (e.key === ' ' || e.key === 'Enter') {
+      if (state.status === 'idle' || state.status === 'gameover') { e.preventDefault(); handleStart(); }
+    } else if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
+      if (state.status === 'playing' || state.status === 'paused') { e.preventDefault(); handlePauseToggle(); }
+    } else if ((e.key === 'm' || e.key === 'M') && !e.ctrlKey && !e.metaKey) { el('muteBtn').click(); }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state.status === 'playing') { Engine.pauseGame(state); syncUI(); }
+  });
+  window.addEventListener('blur', () => {
+    if (state.status === 'playing') { Engine.pauseGame(state); syncUI(); }
+  });
+
+  const canvas = el('lcd');
+  const ctx = canvas.getContext('2d');
+
+  function getPalette() {
+    if (theme === 'lcd') {
+      return { bg: '#b4c096', ghost: 'rgba(30,39,27,0.11)', ink: '#1e271b', warn: '#1e271b' };
+    }
+    return { bg: '#1c2023', ghost: 'rgba(245,243,236,0.09)', ink: '#49a078', warn: '#d9534f' };
+  }
+
+  function render() {
+    const pal = getPalette();
+    const w = canvas.width, h = canvas.height;
+    ctx.fillStyle = pal.bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Top LCD status strip: GAME A/B, MISS icons, 4-digit score
+    ctx.font = '700 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillStyle = pal.ink;
+    ctx.textAlign = 'left';
+    ctx.fillText(`GAME ${state.mode}`, 16, 26);
+
+    // 3 Miss segment markers
+    for (let m = 0; m < Engine.MAX_MISS; m++) {
+      const mx = w / 2 - 26 + m * 22;
+      ctx.fillStyle = m < state.misses ? pal.warn : pal.ghost;
+      ctx.fillRect(mx, 14, 14, 14);
+      if (m < state.misses) {
+        ctx.strokeStyle = pal.bg;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(mx + 3, 17); ctx.lineTo(mx + 11, 25);
+        ctx.moveTo(mx + 11, 17); ctx.lineTo(mx + 3, 25);
+        ctx.stroke();
+      }
+    }
+
+    ctx.fillStyle = pal.ink;
+    ctx.textAlign = 'right';
+    ctx.font = '800 18px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(String(state.score).padStart(4, '0'), w - 16, 27);
+
+    // Divider line
+    ctx.fillStyle = pal.ghost;
+    ctx.fillRect(14, 38, w - 28, 2);
+
+    // Discrete LCD segments: lanes × STEPS + catcher row
+    const padX = 36;
+    const spanW = w - padX * 2;
+    const laneStep = spanW / (state.lanes - 1);
+    const activeSet = new Set(state.items.map(it => `${it.lane}:${it.step}`));
+
+    for (let l = 0; l < state.lanes; l++) {
+      const lx = padX + l * laneStep;
+      // Falling segments (steps 0..4)
+      for (let s = 0; s < Engine.STEPS; s++) {
+        const sy = 56 + s * 36;
+        const on = activeSet.has(`${l}:${s}`);
+        ctx.fillStyle = on ? pal.ink : pal.ghost;
+        ctx.beginPath();
+        ctx.arc(lx, sy, 11, 0, Math.PI * 2);
+        ctx.fill();
+        if (on) {
+          ctx.fillStyle = pal.bg;
+          ctx.beginPath();
+          ctx.arc(lx, sy, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Catcher segment at bottom
+      const isCatcher = l === state.catcher;
+      ctx.fillStyle = isCatcher ? pal.ink : pal.ghost;
+      ctx.fillRect(lx - 24, 242, 48, 12);
+      ctx.fillRect(lx - 24, 232, 8, 12);
+      ctx.fillRect(lx + 16, 232, 8, 12);
+      // Handheld figure base
+      ctx.fillRect(lx - 10, 258, 20, 18);
+    }
+
+    // Brief miss flash border
+    if (state.missFlash > 0) {
+      ctx.strokeStyle = pal.warn;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(3, 3, w - 6, h - 6);
+    }
+  }
+
+  let lastTime = performance.now();
+  let accumulator = 0;
+
+  function frame(now) {
+    const rawDt = Math.min(0.1, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+    accumulator += rawDt;
+
+    let changed = false;
+    while (accumulator >= Engine.FIXED_DT) {
+      const prevStatus = state.status;
+      Engine.stepFixed(state, Engine.FIXED_DT);
+      accumulator -= Engine.FIXED_DT;
+      for (const ev of state.events) {
+        if (ev.type === 'catch') { AudioFx.catch(); changed = true; }
+        else if (ev.type === 'bonus') { AudioFx.bonus(); changed = true; }
+        else if (ev.type === 'miss') { AudioFx.miss(); changed = true; }
+        else if (ev.type === 'gameover') { AudioFx.miss(); isNewBest = saveBest(state.mode, state.score); changed = true; }
+        else if (ev.type === 'tick') AudioFx.tick();
+      }
+      if (state.status !== prevStatus) changed = true;
+    }
+
+    render();
+    if (changed) syncUI();
+    requestAnimationFrame(frame);
+  }
+
+  applyTheme();
+  applyMuteUI();
+  translate();
+  requestAnimationFrame(frame);
+})();
 </script>
 </body>
 </html>
