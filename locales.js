@@ -35,7 +35,8 @@ const messages = {
     "checking": "Checking…",
     "latest": "Already up to date.",
     "updated": "Update saved. It will apply next time you open the app.",
-    "updateFailed": "Update failed. Try again when online."
+    "updateFailed": "Update failed. Try again when online.",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -71,7 +72,8 @@ const messages = {
     "checking": "檢查中…",
     "latest": "已是最新版。",
     "updated": "新版已下載，下次開啟時生效。",
-    "updateFailed": "更新失敗，請確認連線後再試。"
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -107,7 +109,8 @@ const messages = {
     "checking": "检查中…",
     "latest": "已是最新版。",
     "updated": "新版已下载，下次打开时生效。",
-    "updateFailed": "更新失败，请检查网络后重试。"
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "name": "日本語",
@@ -143,7 +146,8 @@ const messages = {
     "checking": "確認中…",
     "latest": "最新のバージョンです。",
     "updated": "次回起動時に新しいバージョンが適用されます。",
-    "updateFailed": "更新できませんでした。接続を確認して再試行してください。"
+    "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "name": "한국어",
@@ -179,7 +183,8 @@ const messages = {
     "checking": "확인 중…",
     "latest": "최신 버전입니다.",
     "updated": "새 버전은 다음에 열 때 적용됩니다.",
-    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "name": "Español",
@@ -215,7 +220,8 @@ const messages = {
     "checking": "Buscando…",
     "latest": "Ya tienes la última versión.",
     "updated": "La actualización se aplicará la próxima vez que abras la aplicación.",
-    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo."
+    "updateFailed": "No se pudo actualizar. Comprueba la conexión y vuelve a intentarlo.",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "name": "Português",
@@ -251,7 +257,8 @@ const messages = {
     "checking": "Verificando…",
     "latest": "Você já tem a versão mais recente.",
     "updated": "A nova versão será aplicada na próxima vez que abrir o app.",
-    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente."
+    "updateFailed": "Falha ao atualizar. Confira a conexão e tente novamente.",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "name": "Français",
@@ -287,7 +294,8 @@ const messages = {
     "checking": "Vérification…",
     "latest": "La version est à jour.",
     "updated": "La mise à jour s’appliquera à la prochaine ouverture.",
-    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez."
+    "updateFailed": "Échec de la mise à jour. Vérifiez la connexion et réessayez.",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "name": "Deutsch",
@@ -323,7 +331,8 @@ const messages = {
     "checking": "Suche läuft…",
     "latest": "Die Version ist aktuell.",
     "updated": "Das Update wird beim nächsten Öffnen wirksam.",
-    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut."
+    "updateFailed": "Update fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "name": "Italiano",
@@ -359,7 +368,8 @@ const messages = {
     "checking": "Verifica in corso…",
     "latest": "Hai già la versione più recente.",
     "updated": "L’aggiornamento sarà applicato alla prossima apertura.",
-    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova."
+    "updateFailed": "Aggiornamento non riuscito. Verifica la connessione e riprova.",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "name": "Русский",
@@ -395,7 +405,8 @@ const messages = {
     "checking": "Проверка…",
     "latest": "У вас последняя версия.",
     "updated": "Новая версия будет доступна при следующем запуске.",
-    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку."
+    "updateFailed": "Не удалось обновить. Проверьте подключение и повторите попытку.",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "name": "Türkçe",
@@ -431,7 +442,8 @@ const messages = {
     "checking": "Kontrol ediliyor…",
     "latest": "Sürüm güncel.",
     "updated": "Güncelleme bir sonraki açılışta uygulanacak.",
-    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin."
+    "updateFailed": "Güncelleme başarısız. Bağlantıyı kontrol edip tekrar deneyin.",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "name": "العربية",
@@ -467,7 +479,8 @@ const messages = {
     "checking": "جارٍ التحقّق…",
     "latest": "لديك أحدث إصدار.",
     "updated": "سيُطبَّق التحديث عند فتح التطبيق في المرة القادمة.",
-    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا."
+    "updateFailed": "تعذّر التحديث. تحقّق من الاتصال وحاول مجددًا.",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "name": "हिन्दी",
@@ -503,7 +516,8 @@ const messages = {
     "checking": "जाँच जारी है…",
     "latest": "आपके पास नवीनतम संस्करण है।",
     "updated": "अगली बार ऐप खोलने पर नया संस्करण लागू होगा।",
-    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।"
+    "updateFailed": "अपडेट नहीं हुआ। कनेक्शन जाँचकर फिर प्रयास करें।",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -539,7 +553,8 @@ const messages = {
     "checking": "যাচাই চলছে…",
     "latest": "আপনার কাছে সর্বশেষ সংস্করণ আছে।",
     "updated": "পরের বার অ্যাপ খুললে নতুন সংস্করণ চালু হবে।",
-    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।"
+    "updateFailed": "আপডেট হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -575,7 +590,8 @@ const messages = {
     "checking": "Memeriksa…",
     "latest": "Versi sudah terbaru.",
     "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
-    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi."
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -611,7 +627,8 @@ const messages = {
     "checking": "Đang kiểm tra…",
     "latest": "Bạn đang dùng phiên bản mới nhất.",
     "updated": "Bản cập nhật sẽ có hiệu lực khi mở ứng dụng lần tới.",
-    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại."
+    "updateFailed": "Không thể cập nhật. Hãy kiểm tra kết nối và thử lại.",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "name": "ไทย",
@@ -647,7 +664,8 @@ const messages = {
     "checking": "กำลังตรวจสอบ…",
     "latest": "คุณใช้เวอร์ชันล่าสุดแล้ว",
     "updated": "เวอร์ชันใหม่จะมีผลเมื่อเปิดแอปครั้งถัดไป",
-    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง"
+    "updateFailed": "อัปเดตไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
@@ -675,7 +693,8 @@ const gameMessages = {
     "howToTitle": "How to play",
     "ruleCatch": "Move the catcher left and right in sync with the piezo beat to catch falling LCD segments before they drop.",
     "ruleModes": "GAME A features 3 classic lanes; GAME B opens 4 faster lanes. Three misses end the game.",
-    "ruleBonus": "Reach 100 or 200 points to clear all accumulated misses — just like classic 1980s handhelds."
+    "ruleBonus": "Reach 100 or 200 points to clear all accumulated misses — just like classic 1980s handhelds.",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "appTitle": "LCD 雙鍵節拍",
@@ -700,7 +719,8 @@ const gameMessages = {
     "howToTitle": "玩法說明",
     "ruleCatch": "跟著單音蜂鳴節拍左右移動接球手，在段碼落到底部前即時接住所有落下物。",
     "ruleModes": "GAME A 為經典 3 軌；GAME B 挑戰高速 4 軌。累計 3 次失誤即結束。",
-    "ruleBonus": "致敬 80 年代經典掌機規則：達到 100 分與 200 分時自動清除所有失誤！"
+    "ruleBonus": "致敬 80 年代經典掌機規則：達到 100 分與 200 分時自動清除所有失誤！",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "appTitle": "LCD 双键节拍",
@@ -725,7 +745,8 @@ const gameMessages = {
     "howToTitle": "玩法说明",
     "ruleCatch": "跟着蜂鸣节拍左右移动接球手，在段码落到底部前及时接住所有落下物。",
     "ruleModes": "GAME A 为经典 3 轨；GAME B 挑战高速 4 轨。累计 3 次失误即结束。",
-    "ruleBonus": "致敬 80 年代经典掌机规则：达到 100 分与 200 分时自动清除所有失误！"
+    "ruleBonus": "致敬 80 年代经典掌机规则：达到 100 分与 200 分时自动清除所有失误！",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "appTitle": "LCD ビート",
@@ -750,7 +771,8 @@ const gameMessages = {
     "howToTitle": "遊び方",
     "ruleCatch": "電子音のリズムに合わせて左右へ動き、落下するLCDセグメントをキャッチしましょう。",
     "ruleModes": "GAME Aは3レーン、GAME Bは高速4レーン。3ミスで終了です。",
-    "ruleBonus": "100点・200点到達でミスが全回復する懐かしの携帯機ルール搭載！"
+    "ruleBonus": "100点・200点到達でミスが全回復する懐かしの携帯機ルール搭載！",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "appTitle": "LCD 비트",
@@ -775,7 +797,8 @@ const gameMessages = {
     "howToTitle": "플레이 방법",
     "ruleCatch": "전자음 박자에 맞춰 좌우로 이동하며 떨어지는 LCD 세그먼트를 받아내세요.",
     "ruleModes": "GAME A는 3레인, GAME B는 고속 4레인이며 3번 놓치면 종료됩니다.",
-    "ruleBonus": "100점과 200점 달성 시 누적 실수가 모두 초기화됩니다!"
+    "ruleBonus": "100점과 200점 달성 시 누적 실수가 모두 초기화됩니다!",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "appTitle": "LCD Beat",
@@ -800,7 +823,8 @@ const gameMessages = {
     "howToTitle": "Cómo jugar",
     "ruleCatch": "Muévete al compás de los pitidos para atrapar cada segmento antes de que caiga.",
     "ruleModes": "JUEGO A tiene 3 carriles; JUEGO B abre 4 carriles más rápidos. 3 fallos terminan la partida.",
-    "ruleBonus": "Al llegar a 100 o 200 puntos se borran todos los fallos acumulados."
+    "ruleBonus": "Al llegar a 100 o 200 puntos se borran todos los fallos acumulados.",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "appTitle": "LCD Beat",
@@ -825,7 +849,8 @@ const gameMessages = {
     "howToTitle": "Como jogar",
     "ruleCatch": "Mova-se no ritmo dos bipes para pegar os segmentos LCD antes que caiam.",
     "ruleModes": "JOGO A tem 3 faixas; JOGO B tem 4 faixas mais rápidas. 3 erros encerram.",
-    "ruleBonus": "Ao atingir 100 ou 200 pontos todos os erros são zerados."
+    "ruleBonus": "Ao atingir 100 ou 200 pontos todos os erros são zerados.",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "appTitle": "LCD Beat",
@@ -850,7 +875,8 @@ const gameMessages = {
     "howToTitle": "Règles du jeu",
     "ruleCatch": "Déplacez-vous au rythme des bips pour rattraper chaque segment LCD avant la chute.",
     "ruleModes": "JEU A propose 3 pistes ; JEU B 4 pistes rapides. 3 ratés mettent fin à la partie.",
-    "ruleBonus": "Atteignez 100 ou 200 points pour effacer tous les ratés accumulés."
+    "ruleBonus": "Atteignez 100 ou 200 points pour effacer tous les ratés accumulés.",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "appTitle": "LCD Beat",
@@ -875,7 +901,8 @@ const gameMessages = {
     "howToTitle": "Spielanleitung",
     "ruleCatch": "Bewege dich im Takt der Pieptöne, um fallende LCD-Segmente aufzufangen.",
     "ruleModes": "SPIEL A hat 3 Spuren; SPIEL B 4 schnellere Spuren. 3 Fehler beenden das Spiel.",
-    "ruleBonus": "Bei 100 und 200 Punkten werden alle bisherigen Fehler gelöscht!"
+    "ruleBonus": "Bei 100 und 200 Punkten werden alle bisherigen Fehler gelöscht!",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "appTitle": "LCD Beat",
@@ -900,7 +927,8 @@ const gameMessages = {
     "howToTitle": "Come giocare",
     "ruleCatch": "Spostati a ritmo di bip per afferrare i segmenti LCD prima che cadano.",
     "ruleModes": "GIOCO A ha 3 corsie; GIOCO B 4 corsie più veloci. 3 errori terminano la partita.",
-    "ruleBonus": "A 100 e 200 punti tutti gli errori vengono azzerati."
+    "ruleBonus": "A 100 e 200 punti tutti gli errori vengono azzerati.",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "appTitle": "LCD Beat",
@@ -925,7 +953,8 @@ const gameMessages = {
     "howToTitle": "Как играть",
     "ruleCatch": "Двигайтесь в такт сигналам и ловите падающие LCD-сегменты.",
     "ruleModes": "ИГРА A — 3 линии, ИГРА B — 4 быстрые линии. Три промаха завершают игру.",
-    "ruleBonus": "На 100 и 200 очках все накопленные промахи сбрасываются!"
+    "ruleBonus": "На 100 и 200 очках все накопленные промахи сбрасываются!",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "appTitle": "LCD Beat",
@@ -950,7 +979,8 @@ const gameMessages = {
     "howToTitle": "Nasıl oynanır",
     "ruleCatch": "Bip ritmine uyarak sağa sola geç ve düşen LCD segmentlerini yakala.",
     "ruleModes": "OYUN A 3 şerit, OYUN B daha hızlı 4 şerit sunar. 3 hata oyunu bitirir.",
-    "ruleBonus": "100 ve 200 puana ulaşınca biriken tüm hatalar sıfırlanır!"
+    "ruleBonus": "100 ve 200 puana ulaşınca biriken tüm hatalar sıfırlanır!",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "appTitle": "LCD Beat",
@@ -975,7 +1005,8 @@ const gameMessages = {
     "howToTitle": "طريقة اللعب",
     "ruleCatch": "تحرك يمينًا ويسارًا مع النبضات لالتقاط قطع LCD قبل سقوطها.",
     "ruleModes": "لعبة A بثلاثة مسارات؛ لعبة B بأربعة مسارات أسرع. 3 أخطاء تنهي الجولة.",
-    "ruleBonus": "عند بلوغ 100 أو 200 نقطة تُمسح جميع الأخطاء المتراكمة!"
+    "ruleBonus": "عند بلوغ 100 أو 200 نقطة تُمسح جميع الأخطاء المتراكمة!",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "appTitle": "LCD Beat",
@@ -1000,7 +1031,8 @@ const gameMessages = {
     "howToTitle": "कैसे खेलें",
     "ruleCatch": "बीप की ताल के साथ बाएँ-दाएँ चलकर गिरते LCD खंडों को पकड़ें।",
     "ruleModes": "गेम A में 3 लेन और गेम B में तेज़ 4 लेन हैं। 3 चूक पर खेल समाप्त।",
-    "ruleBonus": "100 या 200 अंक पाने पर सभी पुरानी चूकें माफ़ हो जाती हैं!"
+    "ruleBonus": "100 या 200 अंक पाने पर सभी पुरानी चूकें माफ़ हो जाती हैं!",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "appTitle": "LCD Beat",
@@ -1025,7 +1057,8 @@ const gameMessages = {
     "howToTitle": "খেলার নিয়ম",
     "ruleCatch": "বিপ তালের সাথে ডানে-বামে সরে পড়া LCD অংশগুলো ধরুন।",
     "ruleModes": "গেম A-তে ৩ লেন, গেম B-তে দ্রুত ৪ লেন। ৩ মিসে খেলা শেষ।",
-    "ruleBonus": "১০০ বা ২০০ স্কোরে সব মিস মুছে যায়!"
+    "ruleBonus": "১০০ বা ২০০ স্কোরে সব মিস মুছে যায়!",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "appTitle": "LCD Beat",
@@ -1050,7 +1083,8 @@ const gameMessages = {
     "howToTitle": "Cara bermain",
     "ruleCatch": "Gerak kiri/kanan mengikuti ketukan bip untuk menangkap segmen LCD yang jatuh.",
     "ruleModes": "GAME A memiliki 3 jalur; GAME B membuka 4 jalur cepat. 3 kali luput selesai.",
-    "ruleBonus": "Capai 100 atau 200 poin untuk menghapus semua luput!"
+    "ruleBonus": "Capai 100 atau 200 poin untuk menghapus semua luput!",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "appTitle": "LCD Beat",
@@ -1075,7 +1109,8 @@ const gameMessages = {
     "howToTitle": "Cách chơi",
     "ruleCatch": "Di chuyển trái/phải theo nhịp bíp để hứng từng chấm LCD rơi xuống.",
     "ruleModes": "GAME A có 3 làn cổ điển; GAME B 4 làn nhanh hơn. Hụt 3 lần sẽ kết thúc.",
-    "ruleBonus": "Đạt 100 hoặc 200 điểm sẽ xóa sạch mọi lần hụt trước đó!"
+    "ruleBonus": "Đạt 100 hoặc 200 điểm sẽ xóa sạch mọi lần hụt trước đó!",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "appTitle": "LCD Beat",
@@ -1100,7 +1135,8 @@ const gameMessages = {
     "howToTitle": "วิธีเล่น",
     "ruleCatch": "เลื่อนซ้ายขวาตามจังหวะเสียงบี๊บเพื่อรับวัตถุ LCD ที่ตกลงมาให้ทัน",
     "ruleModes": "เกม A มี 3 เลน เกม B มี 4 เลนเร็วขึ้น พลาดครบ 3 ครั้งจบเกม",
-    "ruleBonus": "ทำคะแนนถึง 100 หรือ 200 จะล้างจำนวนครั้งที่พลาดทั้งหมดทันที!"
+    "ruleBonus": "ทำคะแนนถึง 100 หรือ 200 จะล้างจำนวนครั้งที่พลาดทั้งหมดทันที!",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
